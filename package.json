@@ -1,0 +1,30 @@
+{
+  "name": "macrofriendly",
+  "version": "1.0.0",
+  "description": "Pantry app for iOS and Android with brand-exact macros, whole-portion meal planning and an MCP connector for Claude, ChatGPT and Gemini.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint .",
+    "typecheck": "tsc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/macrofriendly/macrofriendly.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/macrofriendly/macrofriendly/issues"
+  },
+  "homepage": "https://github.com/macrofriendly/macrofriendly#readme",
+  "private": "true",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.75.0"
+  }
+}
