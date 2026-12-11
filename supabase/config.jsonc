@@ -393,6 +393,13 @@
         "skip_nonce_check": false,
         // If enabled, it will allow the user to successfully authenticate when the provider does not return an email address.
         "email_optional": false
+      },
+
+      "google": {
+        "enabled": true,
+        "client_id": "32220433027-f0n4avesqdt51dusb8lerm2q1o5anufn.apps.googleusercontent.com",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_SECRET)",
+        "skip_nonce_check": false
       }
     },
 
