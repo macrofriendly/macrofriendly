@@ -15,7 +15,8 @@ Open an issue using one of the templates. Please search existing issues first.
 4. Open the pull request and fill in the template.
 
 ## Contributor License Agreement (CLA)
-Before your first pull request can be merged, you need to sign our CLA. The CLA assistant bot will comment on your pull request with a link: open it and sign in with GitHub to accept.
+Before your first pull request can be merged, you need to sign our CLA.
+The CLA assistant bot will comment on your pull request with a link: open it and sign in with GitHub to accept.
 
 The CLA lets the maintainer keep the project under AGPL-3.0 while also distributing the app through the App Store and Google Play, and possibly offering it under other terms in the future. You keep the copyright of your contribution.
 
