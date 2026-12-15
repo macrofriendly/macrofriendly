@@ -116,7 +116,7 @@ Le decisioni importanti, con data e motivo, sono nel [Registro delle decisioni](
 
 **La milestone è finita quando:** stile visivo e componenti di base sono definiti, scritti nel repo e visibili in una schermata di prova, in tema chiaro e scuro; le issue #10 e #11 sono chiuse.
 
-- [x] **Stile visivo** – colori, tipografia, spaziature, tema chiaro e scuro (issue #10): token in `src/theme/tokens.json`, file tipizzati in `src/theme/*.ts`, riferimento in `docs/DESIGN.md`.
+- [x] **Stile visivo** – colori, tipografia, spaziature, tema chiaro e scuro (issue #10): token in `src/theme/tokens.json`, file tipizzati in `src/theme/*.ts`, riferimento in `docs/DESIGN.md` (PR #40).
   *Fatto quando:* esiste un file di token (es. `src/theme/`) con colori, font e spaziature, e una pagina di riferimento (immagine o documento) li mostra.
 - [ ] **Componenti di base** – bottone, campo di testo, card, elemento di lista (issue #11).
   *Fatto quando:* ogni componente usa solo i token del tema, funziona in chiaro e scuro, e compare in una schermata di prova dell'app.
