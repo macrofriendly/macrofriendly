@@ -129,7 +129,7 @@ Nota: i componenti vivono dentro l'app Expo, quindi il secondo sottostep richied
 
 **La milestone è finita quando:** sul simulatore iOS e sull'emulatore Android si può fare login (email e Google), aggiungere un prodotto da EAN, gestirlo in dispensa con le quattro modalità di quantità, correggerne i valori ed eliminare l'account; lint e typecheck passano in CI; tutte le issue della milestone sono chiuse.
 
-- [x] **Creare l'app Expo** con TypeScript, ESLint e struttura delle cartelle (issue #12): app in `mobile/` con Expo Router e development build; come preparare il Mac in [`docs/AMBIENTE.md`](AMBIENTE.md).
+- [x] **Creare l'app Expo** con TypeScript, ESLint e struttura delle cartelle (issue #12): app in `mobile/` con Expo Router e development build; come preparare il Mac in [`docs/AMBIENTE.md`](AMBIENTE.md) (PR #42).
   *Fatto quando:* l'app parte come development build sul simulatore iOS e sull'emulatore Android, e la CI esegue lint e typecheck sul suo codice.
 - [ ] **Traduzioni IT/EN** con i18next (issue #13).
   *Fatto quando:* cambiando la lingua del dispositivo i testi cambiano, e nessun testo visibile è scritto direttamente nei componenti.
