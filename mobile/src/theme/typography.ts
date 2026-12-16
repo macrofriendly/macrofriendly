@@ -1,5 +1,5 @@
 // Text styles from tokens.json. Sizes are plain numbers (pt/dp), as React Native expects.
-// shortcut: family names are the font names, not the @expo-google-fonts keys (e.g. "Inter_600SemiBold"); map them when fonts are loaded in the Expo app.
+// Family names match tokens.json; textStyle() maps family + weight to the font loaded by useAppFonts().
 
 export const fontFamily = {
   display: "Plus Jakarta Sans",
@@ -20,8 +20,21 @@ export const typography = {
 
 export type TextVariant = keyof typeof typography;
 
-// shortcut: drops fontFamily until the fonts are loaded (an unknown family errors on iOS); return the full style once @expo-google-fonts is set up.
+// One loaded font file per family and weight: custom fonts ignore fontWeight on Android.
+const loadedFont = {
+  "Plus Jakarta Sans": { 700: "PlusJakartaSans_700Bold", 800: "PlusJakartaSans_800ExtraBold" },
+  Inter: { 400: "Inter_400Regular", 500: "Inter_500Medium", 600: "Inter_600SemiBold" },
+} as const;
+
 export function textStyle(variant: TextVariant) {
-  const { fontSize, lineHeight, fontWeight } = typography[variant];
-  return { fontSize, lineHeight, fontWeight };
+  const { fontFamily: family, fontSize, lineHeight, fontWeight } = typography[variant];
+  const fonts: Record<number, string> = loadedFont[family];
+  return { fontFamily: fonts[fontWeight], fontSize, lineHeight };
+}
+
+// Self-check: every text variant must map to a loaded font (fails at startup in development).
+if (__DEV__) {
+  for (const variant of Object.keys(typography) as TextVariant[]) {
+    if (!textStyle(variant).fontFamily) throw new Error(`No loaded font for text variant "${variant}"`);
+  }
 }

@@ -42,7 +42,7 @@ Sempre in quest'ordine: C, P, G. La barra impilata mostra la quota di energia (c
 - **Plus Jakarta Sans** (`display`): titoli, nomi di prodotto nelle card, numeri grandi. Pesi 700–800.
 - **Inter** (`text`): testi, liste, etichette. Pesi 400–600, cifre tabellari.
 
-Entrambe da Google Fonts. In Expo: pacchetti `@expo-google-fonts/plus-jakarta-sans` e `@expo-google-fonts/inter`, caricati con il plugin `expo-font` nella development build. Dimensione minima 11 px (`micro`), solo per le legende.
+Entrambe da Google Fonts. In Expo: pacchetti `@expo-google-fonts/plus-jakarta-sans` e `@expo-google-fonts/inter`, caricati all'avvio con `useFonts` di `expo-font` (`mobile/src/theme/useAppFonts.ts`); `textStyle()` sceglie il file giusto per famiglia e peso. Dimensione minima 11 px (`micro`), solo per le legende.
 
 ## Spaziature, angoli e tocco
 
@@ -56,7 +56,7 @@ Scala su base 4: `space-xs` 4, `space-sm` 8, `space-md` 12, `space-lg` 16, `spac
 ## Icone
 
 - Categorie di prodotto: illustrazioni a colori (candidata: Microsoft Fluent Emoji, licenza da verificare) oppure icone a linea con tratto `category-tile-ink` su riquadro pastello. Da decidere.
-- Interfaccia: icone a linea, tratto 2, angoli arrotondati (candidata: Lucide, `lucide-react-native`, licenza ISC). Mai emoji come icone dell'interfaccia.
+- Interfaccia: icone a linea, tratto 2, angoli arrotondati: Lucide (`lucide-react-native`, licenza ISC). Mai emoji come icone dell'interfaccia.
 
 ## Voce
 

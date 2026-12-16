@@ -7,3 +7,4 @@ export type { TextVariant } from "./typography";
 export { spacing, touchMin } from "./spacing";
 export { radii } from "./radii";
 export { useTheme } from "./useTheme";
+export { useAppFonts } from "./useAppFonts";
