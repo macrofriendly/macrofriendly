@@ -1,3 +1,5 @@
+// Per-icon import: the package root pulls every icon (~1,700) into the bundle.
+import CircleAlert from "lucide-react-native/icons/circle-alert";
 import { StyleSheet, Text, TextInput, View, type TextInputProps } from "react-native";
 import { radii, spacing, textStyle, touchMin, useTheme } from "../theme";
 
@@ -22,8 +24,12 @@ export function TextField({ label, error, style, ...inputProps }: Props) {
         ]}
         {...inputProps}
       />
-      {/* shortcut: error has no icon yet (DESIGN.md wants one); add it once the icon library is chosen. */}
-      {error ? <Text style={[styles.error, { color: theme.error }]}>{error}</Text> : null}
+      {error ? (
+        <View style={styles.errorRow}>
+          <CircleAlert size={16} strokeWidth={2} color={theme.error} accessibilityElementsHidden importantForAccessibility="no" />
+          <Text style={[styles.error, { color: theme.error }]}>{error}</Text>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -38,5 +44,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: radii.md,
   },
+  errorRow: { flexDirection: "row", alignItems: "center", gap: spacing.xs },
   error: textStyle("caption"),
 });
