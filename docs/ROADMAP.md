@@ -50,14 +50,14 @@ Le decisioni importanti, con data e motivo, sono nel [Registro delle decisioni](
 |---|---|---|
 | [0 · Setup GitHub](#0--setup-github) | ✅ fatta | 1/1 chiuse |
 | [1 · Supabase](#1--supabase) | ✅ fatta | 4/4 chiuse |
-| [2 · Design system](#2--design-system) | 🚧 in corso | 1/2 chiuse |
+| [2 · Design system](#2--design-system) | ✅ fatta | 2/2 chiuse |
 | [3 · Local demo app](#3--local-demo-app) | 🚧 in corso | 1/8 chiuse |
 | [4 · MCP server](#4--mcp-server) | ⬜ da fare | 0/3 |
 | [5 · Store accounts](#5--store-accounts) | ⬜ da fare | 0/3 |
 | [6 · Beta](#6--beta) | ⬜ da fare | 0/5 |
 | [7 · Release](#7--release) | ⬜ da fare | 0/2 |
 
-**Prossimo passo:** componenti di base (issue #11, milestone 2), poi traduzioni IT/EN (issue #13).
+**Prossimo passo:** traduzioni IT/EN (issue #13), poi i client OAuth Google (issue #38).
 
 ---
 
@@ -112,13 +112,13 @@ Le decisioni importanti, con data e motivo, sono nel [Registro delle decisioni](
 
 ## 2 · Design system
 
-🚧 **In corso**
+✅ **Fatta**
 
 **La milestone è finita quando:** stile visivo e componenti di base sono definiti, scritti nel repo e visibili in una schermata di prova, in tema chiaro e scuro; le issue #10 e #11 sono chiuse.
 
 - [x] **Stile visivo** – colori, tipografia, spaziature, tema chiaro e scuro (issue #10): token in `mobile/src/theme/tokens.json`, file tipizzati in `mobile/src/theme/*.ts`, riferimento in `docs/DESIGN.md` (PR #40).
   *Fatto quando:* esiste un file di token (es. `mobile/src/theme/`) con colori, font e spaziature, e una pagina di riferimento (immagine o documento) li mostra.
-- [ ] **Componenti di base** – bottone, campo di testo, card, elemento di lista (issue #11).
+- [x] **Componenti di base** – bottone, campo di testo, card, elemento di lista (issue #11): in `mobile/src/components/`, visibili nella schermata di prova `/components` (bottone "Vedi componenti" in home, solo in sviluppo; PR #43).
   *Fatto quando:* ogni componente usa solo i token del tema, funziona in chiaro e scuro, e compare in una schermata di prova dell'app.
 
 Nota: i componenti vivono dentro l'app Expo, quindi il secondo sottostep richiede di aver fatto almeno "Creare l'app Expo" della milestone 3.
@@ -215,6 +215,7 @@ Le decisioni più recenti in alto. Se una decisione cambia le specifiche, va agg
 
 | Data | Decisione | Perché |
 |---|---|---|
+| 16/12/2026 | Componenti di base in `mobile/src/components/`, colori presi con l'hook `useTheme()`; per ora testi con il font di sistema, Plus Jakarta Sans e Inter si caricano in un passo successivo | Si evitano dipendenze nuove finché non servono; i componenti non cambiano quando arrivano i font |
 | 16/12/2026 | App Expo in `mobile/`, collegata alla root con npm workspaces: un solo `package-lock.json`, lint e typecheck dalla root; `overrides` fissa `react` alla versione dell'SDK | Una sola installazione per CI e sviluppo; senza l'override npm installa due copie di React. L'override va aggiornato a ogni aggiornamento dell'SDK |
 | 16/12/2026 | Navigazione con Expo Router (route come file in `mobile/src/app/`) | È il router predefinito di Expo e mantenuto insieme all'SDK |
 | 16/12/2026 | Development build locali (`npx expo run:ios` / `run:android`), non Expo Go né EAS; `ios/` e `android/` generate e fuori da git | Servono moduli nativi (es. Google Sign-In) che Expo Go non ha; le build locali sono gratis. Sul Mac Intel si passa a EAS quando Xcode non sarà più supportato |

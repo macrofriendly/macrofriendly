@@ -19,3 +19,9 @@ export const typography = {
 } as const;
 
 export type TextVariant = keyof typeof typography;
+
+// shortcut: drops fontFamily until the fonts are loaded (an unknown family errors on iOS); return the full style once @expo-google-fonts is set up.
+export function textStyle(variant: TextVariant) {
+  const { fontSize, lineHeight, fontWeight } = typography[variant];
+  return { fontSize, lineHeight, fontWeight };
+}
