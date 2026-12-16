@@ -1,6 +1,6 @@
 # MacroFriendly – Roadmap e avanzamento
 
-Ultimo aggiornamento: 15 dicembre 2026
+Ultimo aggiornamento: 16 dicembre 2026
 
 Questo file dice **cosa stiamo costruendo**, **come abbiamo deciso di farlo**, **cosa è fatto** e **cosa manca**. Il lavoro è diviso nelle stesse milestone usate su GitHub ([milestone](https://github.com/macrofriendly/macrofriendly/milestones), [board](https://github.com/orgs/macrofriendly/projects)).
 
@@ -51,13 +51,13 @@ Le decisioni importanti, con data e motivo, sono nel [Registro delle decisioni](
 | [0 · Setup GitHub](#0--setup-github) | ✅ fatta | 1/1 chiuse |
 | [1 · Supabase](#1--supabase) | ✅ fatta | 4/4 chiuse |
 | [2 · Design system](#2--design-system) | 🚧 in corso | 1/2 chiuse |
-| [3 · Local demo app](#3--local-demo-app) | ⬜ da fare | 0/8 |
+| [3 · Local demo app](#3--local-demo-app) | 🚧 in corso | 1/8 chiuse |
 | [4 · MCP server](#4--mcp-server) | ⬜ da fare | 0/3 |
 | [5 · Store accounts](#5--store-accounts) | ⬜ da fare | 0/3 |
 | [6 · Beta](#6--beta) | ⬜ da fare | 0/5 |
 | [7 · Release](#7--release) | ⬜ da fare | 0/2 |
 
-**Prossimo passo:** chiudere le milestone 0 e 1 su GitHub (hanno tutte le issue chiuse ma risultano ancora aperte), poi partire con la milestone 2.
+**Prossimo passo:** componenti di base (issue #11, milestone 2), poi traduzioni IT/EN (issue #13).
 
 ---
 
@@ -116,8 +116,8 @@ Le decisioni importanti, con data e motivo, sono nel [Registro delle decisioni](
 
 **La milestone è finita quando:** stile visivo e componenti di base sono definiti, scritti nel repo e visibili in una schermata di prova, in tema chiaro e scuro; le issue #10 e #11 sono chiuse.
 
-- [x] **Stile visivo** – colori, tipografia, spaziature, tema chiaro e scuro (issue #10): token in `src/theme/tokens.json`, file tipizzati in `src/theme/*.ts`, riferimento in `docs/DESIGN.md` (PR #40).
-  *Fatto quando:* esiste un file di token (es. `src/theme/`) con colori, font e spaziature, e una pagina di riferimento (immagine o documento) li mostra.
+- [x] **Stile visivo** – colori, tipografia, spaziature, tema chiaro e scuro (issue #10): token in `mobile/src/theme/tokens.json`, file tipizzati in `mobile/src/theme/*.ts`, riferimento in `docs/DESIGN.md` (PR #40).
+  *Fatto quando:* esiste un file di token (es. `mobile/src/theme/`) con colori, font e spaziature, e una pagina di riferimento (immagine o documento) li mostra.
 - [ ] **Componenti di base** – bottone, campo di testo, card, elemento di lista (issue #11).
   *Fatto quando:* ogni componente usa solo i token del tema, funziona in chiaro e scuro, e compare in una schermata di prova dell'app.
 
@@ -125,11 +125,11 @@ Nota: i componenti vivono dentro l'app Expo, quindi il secondo sottostep richied
 
 ## 3 · Local demo app
 
-⬜ **Da fare**
+🚧 **In corso**
 
 **La milestone è finita quando:** sul simulatore iOS e sull'emulatore Android si può fare login (email e Google), aggiungere un prodotto da EAN, gestirlo in dispensa con le quattro modalità di quantità, correggerne i valori ed eliminare l'account; lint e typecheck passano in CI; tutte le issue della milestone sono chiuse.
 
-- [ ] **Creare l'app Expo** con TypeScript, ESLint e struttura delle cartelle (issue #12).
+- [x] **Creare l'app Expo** con TypeScript, ESLint e struttura delle cartelle (issue #12): app in `mobile/` con Expo Router e development build; come preparare il Mac in [`docs/AMBIENTE.md`](AMBIENTE.md).
   *Fatto quando:* l'app parte come development build sul simulatore iOS e sull'emulatore Android, e la CI esegue lint e typecheck sul suo codice.
 - [ ] **Traduzioni IT/EN** con i18next (issue #13).
   *Fatto quando:* cambiando la lingua del dispositivo i testi cambiano, e nessun testo visibile è scritto direttamente nei componenti.
@@ -215,7 +215,13 @@ Le decisioni più recenti in alto. Se una decisione cambia le specifiche, va agg
 
 | Data | Decisione | Perché |
 |---|---|---|
-| 15/12/2026 | Tema in `src/theme/`: `tokens.json` è la fonte, i file `.ts` ne copiano i valori come numeri senza `px` e nomi in camelCase; le scale di colore (`sage-*` ecc.) restano solo nel JSON | React Native vuole numeri, non stringhe CSS; i componenti usano solo i token semantici |
+| 16/12/2026 | App Expo in `mobile/`, collegata alla root con npm workspaces: un solo `package-lock.json`, lint e typecheck dalla root; `overrides` fissa `react` alla versione dell'SDK | Una sola installazione per CI e sviluppo; senza l'override npm installa due copie di React. L'override va aggiornato a ogni aggiornamento dell'SDK |
+| 16/12/2026 | Navigazione con Expo Router (route come file in `mobile/src/app/`) | È il router predefinito di Expo e mantenuto insieme all'SDK |
+| 16/12/2026 | Development build locali (`npx expo run:ios` / `run:android`), non Expo Go né EAS; `ios/` e `android/` generate e fuori da git | Servono moduli nativi (es. Google Sign-In) che Expo Go non ha; le build locali sono gratis. Sul Mac Intel si passa a EAS quando Xcode non sarà più supportato |
+| 16/12/2026 | Bundle id e package Android `com.macrofriendlyapp`, schema URL `macrofriendly` | Identificativo univoco sugli store, non modificabile dopo la pubblicazione |
+| 16/12/2026 | ESLint 10 senza `eslint-config-expo`, con solo `eslint-plugin-react-hooks` per `mobile/` | `eslint-config-expo` supporta al massimo ESLint 9 |
+| 16/12/2026 | Emulatore Android con Android 15 (API 35), avviato dal Terminale | Su Mac Intel Android 37 non si avvia; dettagli in `docs/AMBIENTE.md` |
+| 15/12/2026 | Tema in `mobile/src/theme/`: `tokens.json` è la fonte, i file `.ts` ne copiano i valori come numeri senza `px` e nomi in camelCase; le scale di colore (`sage-*` ecc.) restano solo nel JSON | React Native vuole numeri, non stringhe CSS; i componenti usano solo i token semantici |
 | 11/12/2026 | Eliminazione account tramite Edge Function `delete-account` con `@supabase/server`; i dati si cancellano con `on delete cascade` | La cancellazione richiede la secret key, che non può stare nell'app; servirà anche per revocare i token Apple |
 | 11/12/2026 | Client OAuth Google per iOS e Android rimandati alla milestone 3 (#38) | Servono il bundle id e l'impronta del certificato di firma, che arrivano con l'app |
 | 11/12/2026 | Login Google su mobile con pannello nativo (`@react-native-google-signin/google-signin`) e `signInWithIdToken` | Metodo indicato dalla guida Supabase; funziona nella development build |
