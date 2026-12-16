@@ -118,7 +118,7 @@ Le decisioni importanti, con data e motivo, sono nel [Registro delle decisioni](
 
 - [x] **Stile visivo** – colori, tipografia, spaziature, tema chiaro e scuro (issue #10): token in `mobile/src/theme/tokens.json`, file tipizzati in `mobile/src/theme/*.ts`, riferimento in `docs/DESIGN.md` (PR #40).
   *Fatto quando:* esiste un file di token (es. `mobile/src/theme/`) con colori, font e spaziature, e una pagina di riferimento (immagine o documento) li mostra.
-- [x] **Componenti di base** – bottone, campo di testo, card, elemento di lista (issue #11): in `mobile/src/components/`, visibili nella schermata di prova `/components` (bottone "Vedi componenti" in home, solo in sviluppo).
+- [x] **Componenti di base** – bottone, campo di testo, card, elemento di lista (issue #11): in `mobile/src/components/`, visibili nella schermata di prova `/components` (bottone "Vedi componenti" in home, solo in sviluppo; PR #43).
   *Fatto quando:* ogni componente usa solo i token del tema, funziona in chiaro e scuro, e compare in una schermata di prova dell'app.
 
 Nota: i componenti vivono dentro l'app Expo, quindi il secondo sottostep richiede di aver fatto almeno "Creare l'app Expo" della milestone 3.
