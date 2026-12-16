@@ -215,6 +215,7 @@ Le decisioni più recenti in alto. Se una decisione cambia le specifiche, va agg
 
 | Data | Decisione | Perché |
 |---|---|---|
+| 16/12/2026 | Font Plus Jakarta Sans e Inter caricati all'avvio con `useFonts` (non con il plugin `expo-font`); icone dell'interfaccia con Lucide (`lucide-react-native` + `react-native-svg`), importate una per una | Stessi nomi di font su iOS e Android senza ricompilare; l'import singolo evita di mettere nel bundle tutte le ~1.700 icone |
 | 16/12/2026 | Componenti di base in `mobile/src/components/`, colori presi con l'hook `useTheme()`; per ora testi con il font di sistema, Plus Jakarta Sans e Inter si caricano in un passo successivo | Si evitano dipendenze nuove finché non servono; i componenti non cambiano quando arrivano i font |
 | 16/12/2026 | App Expo in `mobile/`, collegata alla root con npm workspaces: un solo `package-lock.json`, lint e typecheck dalla root; `overrides` fissa `react` alla versione dell'SDK | Una sola installazione per CI e sviluppo; senza l'override npm installa due copie di React. L'override va aggiornato a ogni aggiornamento dell'SDK |
 | 16/12/2026 | Navigazione con Expo Router (route come file in `mobile/src/app/`) | È il router predefinito di Expo e mantenuto insieme all'SDK |
