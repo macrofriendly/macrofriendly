@@ -1,0 +1,29 @@
+{
+  "home": {
+    "title": "Your pantry",
+    "empty": "Your pantry is empty.",
+    "showComponents": "View components"
+  },
+  "gallery": {
+    "title": "Components",
+    "buttons": "Buttons · presses: {{count}}",
+    "add": "Add",
+    "cancel": "Cancel",
+    "disabled": "Disabled",
+    "textFields": "Text fields",
+    "eanLabel": "EAN code",
+    "nameLabel": "Name",
+    "nameRequired": "Name is required.",
+    "card": "Card",
+    "listItems": "List items",
+    "yogurt": "Greek yogurt",
+    "jarsLeft_one": "{{count}} jar left",
+    "jarsLeft_other": "{{count}} jars left",
+    "spaghetti": "Spaghetti no. 5",
+    "pasta": "Pasta",
+    "wholeMilk": "Whole milk",
+    "dairy": "Dairy",
+    "pieces_one": "{{count}} piece",
+    "pieces_other": "{{count}} pieces"
+  }
+}

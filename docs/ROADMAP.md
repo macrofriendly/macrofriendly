@@ -1,6 +1,6 @@
 # MacroFriendly – Roadmap e avanzamento
 
-Ultimo aggiornamento: 16 dicembre 2026
+Ultimo aggiornamento: 17 dicembre 2026
 
 Questo file dice **cosa stiamo costruendo**, **come abbiamo deciso di farlo**, **cosa è fatto** e **cosa manca**. Il lavoro è diviso nelle stesse milestone usate su GitHub ([milestone](https://github.com/macrofriendly/macrofriendly/milestones), [board](https://github.com/orgs/macrofriendly/projects)).
 
@@ -51,13 +51,13 @@ Le decisioni importanti, con data e motivo, sono nel [Registro delle decisioni](
 | [0 · Setup GitHub](#0--setup-github) | ✅ fatta | 1/1 chiuse |
 | [1 · Supabase](#1--supabase) | ✅ fatta | 4/4 chiuse |
 | [2 · Design system](#2--design-system) | ✅ fatta | 2/2 chiuse |
-| [3 · Local demo app](#3--local-demo-app) | 🚧 in corso | 1/8 chiuse |
+| [3 · Local demo app](#3--local-demo-app) | 🚧 in corso | 2/8 chiuse |
 | [4 · MCP server](#4--mcp-server) | ⬜ da fare | 0/3 |
 | [5 · Store accounts](#5--store-accounts) | ⬜ da fare | 0/3 |
 | [6 · Beta](#6--beta) | ⬜ da fare | 0/5 |
 | [7 · Release](#7--release) | ⬜ da fare | 0/2 |
 
-**Prossimo passo:** traduzioni IT/EN (issue #13), poi i client OAuth Google (issue #38).
+**Prossimo passo:** i client OAuth Google (issue #38).
 
 ---
 
@@ -131,7 +131,7 @@ Nota: i componenti vivono dentro l'app Expo, quindi il secondo sottostep richied
 
 - [x] **Creare l'app Expo** con TypeScript, ESLint e struttura delle cartelle (issue #12): app in `mobile/` con Expo Router e development build; come preparare il Mac in [`docs/AMBIENTE.md`](AMBIENTE.md) (PR #42).
   *Fatto quando:* l'app parte come development build sul simulatore iOS e sull'emulatore Android, e la CI esegue lint e typecheck sul suo codice.
-- [ ] **Traduzioni IT/EN** con i18next (issue #13).
+- [x] **Traduzioni IT/EN** con i18next (issue #13): testi in `mobile/src/i18n/locales/` (PR #?).
   *Fatto quando:* cambiando la lingua del dispositivo i testi cambiano, e nessun testo visibile è scritto direttamente nei componenti.
 - [ ] **Client OAuth Google per iOS e Android** (issue #38).
   *Fatto quando:* i client esistono in Google Cloud e i loro ID sono in `auth.external.google`, con il client Web per primo.
@@ -215,6 +215,7 @@ Le decisioni più recenti in alto. Se una decisione cambia le specifiche, va agg
 
 | Data | Decisione | Perché |
 |---|---|---|
+| 17/12/2026 | Traduzioni con `i18next` + `react-i18next` + `expo-localization`: lingua presa dal dispositivo, inglese se non è né italiano né inglese; testi in `mobile/src/i18n/locales/{it,en}.json` con chiavi tipizzate su `en.json`; per ora nessun selettore di lingua nell'app | Nessun testo scritto nei componenti e chiavi sbagliate bloccate dal typecheck; `expo-localization` è nativo, serve una nuova development build |
 | 16/12/2026 | Font Plus Jakarta Sans e Inter caricati all'avvio con `useFonts` (non con il plugin `expo-font`); icone dell'interfaccia con Lucide (`lucide-react-native` + `react-native-svg`), importate una per una | Stessi nomi di font su iOS e Android senza ricompilare; l'import singolo evita di mettere nel bundle tutte le ~1.700 icone |
 | 16/12/2026 | Componenti di base in `mobile/src/components/`, colori presi con l'hook `useTheme()`; per ora testi con il font di sistema, Plus Jakarta Sans e Inter si caricano in un passo successivo | Si evitano dipendenze nuove finché non servono; i componenti non cambiano quando arrivano i font |
 | 16/12/2026 | App Expo in `mobile/`, collegata alla root con npm workspaces: un solo `package-lock.json`, lint e typecheck dalla root; `overrides` fissa `react` alla versione dell'SDK | Una sola installazione per CI e sviluppo; senza l'override npm installa due copie di React. L'override va aggiornato a ogni aggiornamento dell'SDK |
