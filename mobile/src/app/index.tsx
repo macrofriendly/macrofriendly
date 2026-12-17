@@ -1,4 +1,5 @@
 import { router } from "expo-router";
+import { useTranslation } from "react-i18next";
 import { StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "../components/Button";
@@ -6,12 +7,13 @@ import { spacing, textStyle, useTheme } from "../theme";
 
 export default function HomeScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
 
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: theme.background }]}>
-      <Text style={[styles.title, { color: theme.text }]}>La tua dispensa</Text>
-      <Text style={[styles.body, { color: theme.textMuted }]}>La dispensa è vuota.</Text>
-      {__DEV__ ? <Button label="Vedi componenti" variant="secondary" onPress={() => router.push("/components")} /> : null}
+      <Text style={[styles.title, { color: theme.text }]}>{t("home.title")}</Text>
+      <Text style={[styles.body, { color: theme.textMuted }]}>{t("home.empty")}</Text>
+      {__DEV__ ? <Button label={t("home.showComponents")} variant="secondary" onPress={() => router.push("/components")} /> : null}
     </SafeAreaView>
   );
 }

@@ -1,0 +1,29 @@
+{
+  "home": {
+    "title": "La tua dispensa",
+    "empty": "La dispensa è vuota.",
+    "showComponents": "Vedi componenti"
+  },
+  "gallery": {
+    "title": "Componenti",
+    "buttons": "Bottoni · tocchi: {{count}}",
+    "add": "Aggiungi",
+    "cancel": "Annulla",
+    "disabled": "Disattivato",
+    "textFields": "Campi di testo",
+    "eanLabel": "Codice EAN",
+    "nameLabel": "Nome",
+    "nameRequired": "Il nome è obbligatorio.",
+    "card": "Card",
+    "listItems": "Elementi di lista",
+    "yogurt": "Yogurt greco",
+    "jarsLeft_one": "Ne rimane {{count}} vasetto",
+    "jarsLeft_other": "Rimasti {{count}} vasetti",
+    "spaghetti": "Spaghetti n.5",
+    "pasta": "Pasta",
+    "wholeMilk": "Latte intero",
+    "dairy": "Latticini",
+    "pieces_one": "{{count}} pezzo",
+    "pieces_other": "{{count}} pezzi"
+  }
+}
