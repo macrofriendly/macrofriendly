@@ -172,4 +172,5 @@ web-build/
 *.mobileprovision
 
 # AI tools
-.claude
+**/.claude/*
+!.claude/agents/
