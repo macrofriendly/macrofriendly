@@ -1,6 +1,6 @@
 # MacroFriendly – Roadmap e avanzamento
 
-Ultimo aggiornamento: 17 dicembre 2026
+Ultimo aggiornamento: 22 dicembre 2026
 
 Questo file dice **cosa stiamo costruendo**, **come abbiamo deciso di farlo**, **cosa è fatto** e **cosa manca**. Il lavoro è diviso nelle stesse milestone usate su GitHub ([milestone](https://github.com/macrofriendly/macrofriendly/milestones), [board](https://github.com/orgs/macrofriendly/projects)).
 
@@ -137,6 +137,7 @@ Nota: i componenti vivono dentro l'app Expo, quindi il secondo sottostep richied
   *Fatto quando:* i client esistono in Google Cloud e i loro ID sono in `auth.external.google`, con il client Web per primo.
 - [ ] **Schermate di login** email/password e Google (issue #14).
   *Fatto quando:* registrazione, login e logout funzionano su iOS e Android, e la sessione resta dopo il riavvio dell'app.
+  Il login con email e password è fatto (PR #?); il login Google aspetta i client OAuth (issue #38).
 - [ ] **EAN a mano e Open Food Facts** – bottone fotocamera visibile ma inattivo (issue #15).
   *Fatto quando:* inserendo un EAN vero compaiono nome, marca e macro per 100 g, e il prodotto viene salvato come copia dell'utente; un EAN inesistente mostra un messaggio chiaro.
 - [ ] **Dispensa con quattro modalità di quantità** – confezioni/pezzi, grammi residui, porzioni intere, freschi con valori CREA (issue #16).
@@ -215,6 +216,8 @@ Le decisioni più recenti in alto. Se una decisione cambia le specifiche, va agg
 
 | Data | Decisione | Perché |
 |---|---|---|
+| 22/12/2026 | Schermate di login: email e password subito; il bottone Google resta nascosto finché non è impostato `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` (su iOS serve anche l'ID client iOS) | Il login Google richiede i client OAuth iOS e Android (#38) |
+| 22/12/2026 | Sessione salvata con AsyncStorage e schermate protette con `Stack.Protected`; variabili dell'app in `mobile/.env`; `mobile/app.config.ts` aggiunge il plugin Google Sign-In | È il metodo della guida Supabase; Expo legge `.env` solo dalla cartella dell'app e `app.json` non legge variabili |
 | 17/12/2026 | Traduzioni con `i18next` + `react-i18next` + `expo-localization`: lingua presa dal dispositivo, inglese se non è né italiano né inglese; testi in `mobile/src/i18n/locales/{it,en}.json` con chiavi tipizzate su `en.json`; per ora nessun selettore di lingua nell'app | Nessun testo scritto nei componenti e chiavi sbagliate bloccate dal typecheck; `expo-localization` è nativo, serve una nuova development build |
 | 16/12/2026 | Font Plus Jakarta Sans e Inter caricati all'avvio con `useFonts` (non con il plugin `expo-font`); icone dell'interfaccia con Lucide (`lucide-react-native` + `react-native-svg`), importate una per una | Stessi nomi di font su iOS e Android senza ricompilare; l'import singolo evita di mettere nel bundle tutte le ~1.700 icone |
 | 16/12/2026 | Componenti di base in `mobile/src/components/`, colori presi con l'hook `useTheme()`; per ora testi con il font di sistema, Plus Jakarta Sans e Inter si caricano in un passo successivo | Si evitano dipendenze nuove finché non servono; i componenti non cambiano quando arrivano i font |

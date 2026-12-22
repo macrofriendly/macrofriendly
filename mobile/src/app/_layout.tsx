@@ -1,8 +1,10 @@
+import type { Session } from "@supabase/supabase-js";
 import { useLocales } from "expo-localization";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import i18n from "../i18n";
+import { supabase } from "../lib/supabase";
 import { useAppFonts } from "../theme";
 
 export default function RootLayout() {
@@ -12,12 +14,30 @@ export default function RootLayout() {
     void i18n.changeLanguage(languageCode);
   }, [languageCode]);
 
-  // Render nothing until the fonts are ready, so text never flashes in the system font.
-  if (!useAppFonts()) return null;
+  // undefined until the saved session has been read from storage.
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
+  useEffect(() => {
+    void supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  // Render nothing until the fonts are ready, so text never flashes in the system font,
+  // and until the session is known, so the sign-in screen never flashes for a signed-in user.
+  const fontsReady = useAppFonts();
+  if (!fontsReady || session === undefined) return null;
 
   return (
     <>
-      <Stack screenOptions={{ headerShown: false }} />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Protected guard={!!session}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="components" />
+        </Stack.Protected>
+        <Stack.Protected guard={!session}>
+          <Stack.Screen name="sign-in" />
+        </Stack.Protected>
+      </Stack>
       <StatusBar style="auto" />
     </>
   );
