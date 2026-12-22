@@ -137,7 +137,7 @@ Nota: i componenti vivono dentro l'app Expo, quindi il secondo sottostep richied
   *Fatto quando:* i client esistono in Google Cloud e i loro ID sono in `auth.external.google`, con il client Web per primo.
 - [ ] **Schermate di login** email/password e Google (issue #14).
   *Fatto quando:* registrazione, login e logout funzionano su iOS e Android, e la sessione resta dopo il riavvio dell'app.
-  Il login con email e password è fatto (PR #?); il login Google aspetta i client OAuth (issue #38).
+  Il login con email e password è fatto (PR #47); il login Google aspetta i client OAuth (issue #38).
 - [ ] **EAN a mano e Open Food Facts** – bottone fotocamera visibile ma inattivo (issue #15).
   *Fatto quando:* inserendo un EAN vero compaiono nome, marca e macro per 100 g, e il prodotto viene salvato come copia dell'utente; un EAN inesistente mostra un messaggio chiaro.
 - [ ] **Dispensa con quattro modalità di quantità** – confezioni/pezzi, grammi residui, porzioni intere, freschi con valori CREA (issue #16).
