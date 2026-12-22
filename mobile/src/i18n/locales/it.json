@@ -2,7 +2,22 @@
   "home": {
     "title": "La tua dispensa",
     "empty": "La dispensa è vuota.",
-    "showComponents": "Vedi componenti"
+    "showComponents": "Vedi componenti",
+    "signOut": "Esci"
+  },
+  "auth": {
+    "signInTitle": "Accedi",
+    "signUpTitle": "Crea un account",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Accedi",
+    "signUp": "Registrati",
+    "switchToSignUp": "Crea un nuovo account",
+    "switchToSignIn": "Ho già un account",
+    "google": "Continua con Google",
+    "checkEmail": "Controlla la tua email per confermare l'account, poi accedi.",
+    "googleError": "Accesso con Google non riuscito. Riprova.",
+    "genericError": "Qualcosa è andato storto. Riprova."
   },
   "gallery": {
     "title": "Componenti",
