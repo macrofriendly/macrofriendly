@@ -1,6 +1,6 @@
 # MacroFriendly – Roadmap e avanzamento
 
-Ultimo aggiornamento: 22 dicembre 2026
+Ultimo aggiornamento: 23 dicembre 2026
 
 Questo file dice **cosa stiamo costruendo**, **come abbiamo deciso di farlo**, **cosa è fatto** e **cosa manca**. Il lavoro è diviso nelle stesse milestone usate su GitHub ([milestone](https://github.com/macrofriendly/macrofriendly/milestones), [board](https://github.com/orgs/macrofriendly/projects)).
 
@@ -216,6 +216,7 @@ Le decisioni più recenti in alto. Se una decisione cambia le specifiche, va agg
 
 | Data | Decisione | Perché |
 |---|---|---|
+| 23/12/2026 | Il link di conferma email apre l'app su `macrofriendly://sign-in`, con il flusso PKCE | Nessun token nell'URL, nessuna nuova route né dipendenza |
 | 22/12/2026 | Schermate di login: email e password subito; il bottone Google resta nascosto finché non è impostato `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` (su iOS serve anche l'ID client iOS) | Il login Google richiede i client OAuth iOS e Android (#38) |
 | 22/12/2026 | Sessione salvata con AsyncStorage e schermate protette con `Stack.Protected`; variabili dell'app in `mobile/.env`; `mobile/app.config.ts` aggiunge il plugin Google Sign-In | È il metodo della guida Supabase; Expo legge `.env` solo dalla cartella dell'app e `app.json` non legge variabili |
 | 17/12/2026 | Traduzioni con `i18next` + `react-i18next` + `expo-localization`: lingua presa dal dispositivo, inglese se non è né italiano né inglese; testi in `mobile/src/i18n/locales/{it,en}.json` con chiavi tipizzate su `en.json`; per ora nessun selettore di lingua nell'app | Nessun testo scritto nei componenti e chiavi sbagliate bloccate dal typecheck; `expo-localization` è nativo, serve una nuova development build |

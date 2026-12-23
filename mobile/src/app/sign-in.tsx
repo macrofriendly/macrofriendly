@@ -1,5 +1,6 @@
 import { GoogleSignin, isSuccessResponse } from "@react-native-google-signin/google-signin";
-import { useState } from "react";
+import { router, useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, ScrollView, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -14,6 +15,9 @@ const iosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID;
 const googleEnabled = Boolean(webClientId) && (Platform.OS !== "ios" || Boolean(iosClientId));
 if (googleEnabled) GoogleSignin.configure({ webClientId, iosClientId });
 
+// Must match additional_redirect_urls in supabase/config.jsonc.
+const emailRedirectTo = "macrofriendly://sign-in";
+
 export default function SignInScreen() {
   const theme = useTheme();
   const { t } = useTranslation();
@@ -24,10 +28,26 @@ export default function SignInScreen() {
   const [checkEmail, setCheckEmail] = useState(false);
   const [busy, setBusy] = useState(false);
   const signingUp = mode === "signUp";
+  // Set by the email confirmation link, which opens this route with a PKCE code or an error.
+  const { code, error: linkError } = useLocalSearchParams<{ code?: string; error?: string }>();
+  const linkMessage = linkError
+    ? t(linkError === "exchange_failed" ? "auth.linkSignInFailed" : "auth.linkInvalid")
+    : undefined;
+  const disabled = busy || !!code;
+
+  useEffect(() => {
+    if (!code) return;
+    // The email is already confirmed at this point: only the automatic sign-in failed.
+    const fail = () => router.setParams({ code: undefined, error: "exchange_failed" });
+    supabase.auth.exchangeCodeForSession(code).then(({ error }) => {
+      if (error) fail();
+    }, fail);
+  }, [code]);
 
   // Runs one auth request at a time. A successful sign-in needs nothing here: the root layout redirects.
   async function run(request: () => Promise<void>, fallbackError: string) {
     setBusy(true);
+    router.setParams({ error: undefined });
     setError(undefined);
     setCheckEmail(false);
     try {
@@ -42,7 +62,7 @@ export default function SignInScreen() {
   async function submitEmail() {
     const credentials = { email: email.trim(), password };
     const { data, error: authError } = signingUp
-      ? await supabase.auth.signUp(credentials)
+      ? await supabase.auth.signUp({ ...credentials, options: { emailRedirectTo } })
       : await supabase.auth.signInWithPassword(credentials);
     if (authError) setError(authError.message);
     // Email confirmations are on, so a new account has no session yet.
@@ -62,6 +82,7 @@ export default function SignInScreen() {
 
   function switchMode() {
     setMode(signingUp ? "signIn" : "signUp");
+    router.setParams({ error: undefined });
     setError(undefined);
     setCheckEmail(false);
   }
@@ -86,29 +107,29 @@ export default function SignInScreen() {
           secureTextEntry
           autoCapitalize="none"
           autoComplete={signingUp ? "new-password" : "password"}
-          error={error}
+          error={linkMessage ?? error}
         />
-        {checkEmail ? (
+        {checkEmail && !linkMessage ? (
           <Text accessibilityLiveRegion="polite" style={[styles.body, { color: theme.text }]}>
             {t("auth.checkEmail")}
           </Text>
         ) : null}
         <Button
           label={t(signingUp ? "auth.signUp" : "auth.signIn")}
-          disabled={busy}
+          disabled={disabled}
           onPress={() => void run(submitEmail, t("auth.genericError"))}
         />
         <Button
           label={t(signingUp ? "auth.switchToSignIn" : "auth.switchToSignUp")}
           variant="secondary"
-          disabled={busy}
+          disabled={disabled}
           onPress={switchMode}
         />
         {googleEnabled ? (
           <Button
             label={t("auth.google")}
             variant="secondary"
-            disabled={busy}
+            disabled={disabled}
             onPress={() => void run(signInWithGoogle, t("auth.googleError"))}
           />
         ) : null}
