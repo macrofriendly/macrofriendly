@@ -21,7 +21,7 @@ The CLA assistant bot will comment on your pull request with a link: open it and
 The CLA lets the maintainer keep the project under AGPL-3.0 while also distributing the app through the App Store and Google Play, and possibly offering it under other terms in the future. You keep the copyright of your contribution.
 
 ## Secrets
-Never commit API keys or tokens. Copy `.env.example` to `.env` for local configuration; `.env` is ignored by Git.
+Never commit API keys or tokens. Copy `.env.example` to `.env` for local configuration; `.env` is ignored by Git. Environment variables are also in `mobile/.env`
 
 ## License
 By contributing, you agree that your contributions are licensed under the [AGPL-3.0](LICENSE), as described in the CLA.
