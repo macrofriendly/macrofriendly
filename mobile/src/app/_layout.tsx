@@ -34,6 +34,7 @@ export default function RootLayout() {
           <Stack.Screen name="index" />
           <Stack.Screen name="components" />
           <Stack.Screen name="add-product" />
+          <Stack.Screen name="settings" />
         </Stack.Protected>
         <Stack.Protected guard={!session}>
           <Stack.Screen name="sign-in" />

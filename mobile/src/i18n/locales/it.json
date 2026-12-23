@@ -4,7 +4,8 @@
     "empty": "La dispensa è vuota.",
     "showComponents": "Vedi componenti",
     "signOut": "Esci",
-    "addProduct": "Aggiungi prodotto"
+    "addProduct": "Aggiungi prodotto",
+    "settings": "Impostazioni"
   },
   "auth": {
     "signInTitle": "Accedi",
@@ -56,6 +57,17 @@
     "deleted": "Prodotto eliminato",
     "deleteError": "Non eliminato, riprova",
     "attribution": "Contiene informazioni di Open Food Facts, rese disponibili con la Open Database License (ODbL)."
+  },
+  "settings": {
+    "back": "Indietro",
+    "title": "Impostazioni",
+    "deleteAccount": "Elimina account",
+    "deleteTitle": "Eliminare l'account?",
+    "deleteMessage": "L'account e tutti i tuoi dati saranno eliminati per sempre.",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "errorTitle": "Eliminazione non confermata",
+    "errorMessage": "Controlla la connessione e riprova."
   },
   "gallery": {
     "title": "Componenti",

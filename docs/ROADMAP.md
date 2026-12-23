@@ -51,7 +51,7 @@ Le decisioni importanti, con data e motivo, sono nel [Registro delle decisioni](
 | [0 · Setup GitHub](#0--setup-github) | ✅ fatta | 1/1 chiuse |
 | [1 · Supabase](#1--supabase) | ✅ fatta | 4/4 chiuse |
 | [2 · Design system](#2--design-system) | ✅ fatta | 2/2 chiuse |
-| [3 · Local demo app](#3--local-demo-app) | 🚧 in corso | 3/8 chiuse |
+| [3 · Local demo app](#3--local-demo-app) | 🚧 in corso | 4/8 chiuse |
 | [4 · MCP server](#4--mcp-server) | ⬜ da fare | 0/3 |
 | [5 · Store accounts](#5--store-accounts) | ⬜ da fare | 0/3 |
 | [6 · Beta](#6--beta) | ⬜ da fare | 0/5 |
@@ -144,7 +144,7 @@ Nota: i componenti vivono dentro l'app Expo, quindi il secondo sottostep richied
   *Fatto quando:* per ogni modalità si può aggiungere, modificare e consumare una scorta, e consumare porzioni "solo intere" non lascia frazioni.
 - [ ] **Correzione manuale dei valori** (issue #17).
   *Fatto quando:* i valori corretti vengono salvati, il prodotto risulta "verificato" e le correzioni non toccano i dati di altri utenti.
-- [ ] **Eliminazione account dall'app** – bottone nelle impostazioni con conferma, che chiama `delete-account` (issue #18).
+- [x] **Eliminazione account dall'app** – bottone nelle impostazioni con conferma, che chiama `delete-account` (issue #18, PR #56).
   *Fatto quando:* dopo la conferma l'utente viene disconnesso, e in Supabase non restano né l'utente né i suoi dati.
 
 ## 4 · MCP server
@@ -216,6 +216,7 @@ Le decisioni più recenti in alto. Se una decisione cambia le specifiche, va agg
 
 | Data | Decisione | Perché |
 |---|---|---|
+| 23/12/2026 | Dopo l'eliminazione dell'account la sessione si chiude con `signOut({ scope: "local" })`; se `delete-account` risponde con un errore, l'app esce solo se Supabase Auth conferma che l'utente non esiste più (`user_not_found`) | La sessione locale si chiude anche offline o se l'utente non esiste più; un'eliminazione fallita non disconnette e non sembra riuscita |
 | 23/12/2026 | Ricerca per EAN con l'API v2 di Open Food Facts chiamata direttamente dall'app; EAN normalizzato e controllato con la cifra di controllo; salvataggio solo con "Salva prodotto", senza mai sovrascrivere una riga esistente; i prodotti incompleti si completano a mano prima di salvare, senza zeri inventati; un prodotto salvato per sbaglio si può eliminare | La v2 dà i campi che servono, mentre lo schema della v3.6 può cambiare spesso; senza un server di mezzo c'è meno da mantenere; così le correzioni dell'utente restano e i valori non sono falsati |
 | 23/12/2026 | Il link di conferma email apre l'app su `macrofriendly://sign-in`, con il flusso PKCE | Nessun token nell'URL, nessuna nuova route né dipendenza |
 | 22/12/2026 | Schermate di login: email e password subito; il bottone Google resta nascosto finché non è impostato `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` (su iOS serve anche l'ID client iOS) | Il login Google richiede i client OAuth iOS e Android (#38) |
