@@ -1,11 +1,13 @@
 import { GoogleSignin, isSuccessResponse } from "@react-native-google-signin/google-signin";
 import { router, useLocalSearchParams } from "expo-router";
+import type { ParseKeys } from "i18next";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, ScrollView, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "../components/Button";
 import { TextField } from "../components/TextField";
+import { authErrorKey } from "../lib/authErrors";
 import { supabase } from "../lib/supabase";
 import { spacing, textStyle, useTheme } from "../theme";
 
@@ -17,6 +19,8 @@ if (googleEnabled) GoogleSignin.configure({ webClientId, iosClientId });
 
 // Must match additional_redirect_urls in supabase/config.jsonc.
 const emailRedirectTo = "macrofriendly://sign-in";
+// Must match minimum_password_length in supabase/config.jsonc.
+const minPasswordLength = 8;
 
 export default function SignInScreen() {
   const theme = useTheme();
@@ -24,7 +28,8 @@ export default function SignInScreen() {
   const [mode, setMode] = useState<"signIn" | "signUp">("signIn");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string>();
+  const [error, setError] = useState<ParseKeys>();
+  const [emailError, setEmailError] = useState<ParseKeys>();
   const [checkEmail, setCheckEmail] = useState(false);
   const [busy, setBusy] = useState(false);
   const signingUp = mode === "signUp";
@@ -44,16 +49,21 @@ export default function SignInScreen() {
     }, fail);
   }, [code]);
 
-  // Runs one auth request at a time. A successful sign-in needs nothing here: the root layout redirects.
-  async function run(request: () => Promise<void>, fallbackError: string) {
-    setBusy(true);
+  function clearMessages() {
     router.setParams({ error: undefined });
     setError(undefined);
+    setEmailError(undefined);
     setCheckEmail(false);
+  }
+
+  // Runs one auth request at a time. A successful sign-in needs nothing here: the root layout redirects.
+  async function run(request: () => Promise<void>, fallback: ParseKeys) {
+    setBusy(true);
+    clearMessages();
     try {
       await request();
-    } catch {
-      setError(fallbackError);
+    } catch (requestError) {
+      setError(authErrorKey(requestError, fallback));
     } finally {
       setBusy(false);
     }
@@ -64,9 +74,21 @@ export default function SignInScreen() {
     const { data, error: authError } = signingUp
       ? await supabase.auth.signUp({ ...credentials, options: { emailRedirectTo } })
       : await supabase.auth.signInWithPassword(credentials);
-    if (authError) setError(authError.message);
+    if (authError) throw authError;
     // Email confirmations are on, so a new account has no session yet.
-    else if (!data.session) setCheckEmail(true);
+    if (!data.session) setCheckEmail(true);
+  }
+
+  // Empty or too short fields never reach the server.
+  function submit() {
+    clearMessages();
+    const missingEmail = email.trim() ? undefined : "auth.emailRequired";
+    let badPassword: ParseKeys | undefined;
+    if (!password) badPassword = "auth.passwordRequired";
+    else if (signingUp && password.length < minPasswordLength) badPassword = "auth.weakPassword";
+    setEmailError(missingEmail);
+    setError(badPassword);
+    if (!missingEmail && !badPassword) void run(submitEmail, "auth.genericError");
   }
 
   async function signInWithGoogle() {
@@ -82,9 +104,7 @@ export default function SignInScreen() {
 
   function switchMode() {
     setMode(signingUp ? "signIn" : "signUp");
-    router.setParams({ error: undefined });
-    setError(undefined);
-    setCheckEmail(false);
+    clearMessages();
   }
 
   return (
@@ -99,15 +119,16 @@ export default function SignInScreen() {
           autoCapitalize="none"
           autoCorrect={false}
           autoComplete="email"
+          error={emailError && t(emailError)}
         />
         <TextField
-          label={t("auth.password")}
+          label={signingUp ? t("auth.newPassword", { min: minPasswordLength }) : t("auth.password")}
           value={password}
           onChangeText={setPassword}
           secureTextEntry
           autoCapitalize="none"
           autoComplete={signingUp ? "new-password" : "password"}
-          error={linkMessage ?? error}
+          error={linkMessage ?? (error && t(error))}
         />
         {checkEmail && !linkMessage ? (
           <Text accessibilityLiveRegion="polite" style={[styles.body, { color: theme.text }]}>
@@ -117,7 +138,7 @@ export default function SignInScreen() {
         <Button
           label={t(signingUp ? "auth.signUp" : "auth.signIn")}
           disabled={disabled}
-          onPress={() => void run(submitEmail, t("auth.genericError"))}
+          onPress={submit}
         />
         <Button
           label={t(signingUp ? "auth.switchToSignIn" : "auth.switchToSignUp")}
@@ -130,7 +151,7 @@ export default function SignInScreen() {
             label={t("auth.google")}
             variant="secondary"
             disabled={disabled}
-            onPress={() => void run(signInWithGoogle, t("auth.googleError"))}
+            onPress={() => void run(signInWithGoogle, "auth.googleError")}
           />
         ) : null}
       </ScrollView>

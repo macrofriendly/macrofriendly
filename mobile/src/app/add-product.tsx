@@ -1,4 +1,5 @@
 import { Link, router } from "expo-router";
+import type { ParseKeys } from "i18next";
 // Per-icon import: the package root pulls every icon (~1,700) into the bundle.
 import CircleAlert from "lucide-react-native/icons/circle-alert";
 import { useState } from "react";
@@ -55,9 +56,9 @@ export default function AddProductScreen() {
   const [code, setCode] = useState("");
   const [product, setProduct] = useState<ProductDraft | SavedProduct>();
   const [typed, setTyped] = useState<Partial<Record<RequiredField, string>>>({});
-  const [codeError, setCodeError] = useState<string>();
-  const [actionError, setActionError] = useState<string>();
-  const [status, setStatus] = useState<string>();
+  const [codeError, setCodeError] = useState<ParseKeys>();
+  const [actionError, setActionError] = useState<ParseKeys>();
+  const [status, setStatus] = useState<ParseKeys>();
   const [busy, setBusy] = useState(false);
 
   const saved = product && "id" in product ? product : undefined;
@@ -89,17 +90,17 @@ export default function AddProductScreen() {
     reset();
     const ean = parseEan(code);
     if (!ean) {
-      setCodeError(t("addProduct.invalidCode"));
+      setCodeError("addProduct.invalidCode");
       return;
     }
     void run(
       async () => {
         const result = (await findSaved(ean)) ?? (await fetchFromOff(ean, i18n.resolvedLanguage ?? "en"));
-        if (result === "notFound") setStatus(t("addProduct.notFound"));
-        else if (result === "busy") setStatus(t("addProduct.busy"));
+        if (result === "notFound") setStatus("addProduct.notFound");
+        else if (result === "busy") setStatus("addProduct.busy");
         else setProduct(result);
       },
-      () => setCodeError(t("addProduct.connectionError")),
+      () => setCodeError("addProduct.connectionError"),
     );
   }
 
@@ -107,7 +108,7 @@ export default function AddProductScreen() {
     if (!complete) return;
     void run(
       async () => setProduct(await saveProduct(complete)),
-      () => setActionError(t("addProduct.saveError")),
+      () => setActionError("addProduct.saveError"),
     );
   }
 
@@ -122,9 +123,9 @@ export default function AddProductScreen() {
             async () => {
               await deleteProduct(id);
               reset();
-              setStatus(t("addProduct.deleted"));
+              setStatus("addProduct.deleted");
             },
-            () => setActionError(t("addProduct.deleteError")),
+            () => setActionError("addProduct.deleteError"),
           ),
       },
     ]);
@@ -158,14 +159,14 @@ export default function AddProductScreen() {
             }}
             keyboardType="number-pad"
             editable={!busy}
-            error={codeError}
+            error={codeError && t(codeError)}
           />
           <Button label={t("addProduct.search")} disabled={busy} onPress={search} />
           <Button label={t("addProduct.camera")} variant="secondary" disabled onPress={() => {}} />
 
           {status ? (
             <Text accessibilityLiveRegion="polite" style={[styles.body, { color: theme.text }]}>
-              {status}
+              {t(status)}
             </Text>
           ) : null}
 
@@ -241,7 +242,7 @@ export default function AddProductScreen() {
           {actionError ? (
             <View accessibilityLiveRegion="polite" style={styles.row}>
               <CircleAlert size={16} strokeWidth={2} color={theme.error} accessibilityElementsHidden importantForAccessibility="no" />
-              <Text style={[styles.rowLabel, { color: theme.error }]}>{actionError}</Text>
+              <Text style={[styles.rowLabel, { color: theme.error }]}>{t(actionError)}</Text>
             </View>
           ) : null}
 
