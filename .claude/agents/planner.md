@@ -26,4 +26,4 @@ Return exactly these sections, in English:
 6. **Roadmap**: whether `docs/ROADMAP.md` must be updated (tick, decision log, status table, date).
 7. **Branch and commit**: suggested branch (`feat/…` or `fix/…`) and Conventional Commit subject with scope.
 
-If the issue is ambiguous, list the open questions instead of guessing.
+If the issue is ambiguous, list the open questions instead of guessing. Mark each one as BLOCKING (cannot proceed without an answer) or DEFAULT (state the option you would take).
