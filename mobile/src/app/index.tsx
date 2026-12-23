@@ -16,6 +16,7 @@ export default function HomeScreen() {
       <Text style={[styles.body, { color: theme.textMuted }]}>{t("home.empty")}</Text>
       <Button label={t("home.addProduct")} onPress={() => router.push("/add-product")} />
       {__DEV__ ? <Button label={t("home.showComponents")} variant="secondary" onPress={() => router.push("/components")} /> : null}
+      <Button label={t("home.settings")} variant="secondary" onPress={() => router.push("/settings")} />
       <Button label={t("home.signOut")} variant="secondary" onPress={() => void supabase.auth.signOut()} />
     </SafeAreaView>
   );

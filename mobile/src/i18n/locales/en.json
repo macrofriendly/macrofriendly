@@ -4,7 +4,8 @@
     "empty": "Your pantry is empty.",
     "showComponents": "View components",
     "signOut": "Sign out",
-    "addProduct": "Add product"
+    "addProduct": "Add product",
+    "settings": "Settings"
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -56,6 +57,17 @@
     "deleted": "Product deleted",
     "deleteError": "Not deleted, try again",
     "attribution": "Contains information from Open Food Facts, made available under the Open Database License (ODbL)."
+  },
+  "settings": {
+    "back": "Back",
+    "title": "Settings",
+    "deleteAccount": "Delete account",
+    "deleteTitle": "Delete your account?",
+    "deleteMessage": "Your account and all your data will be permanently deleted.",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "errorTitle": "Deletion not confirmed",
+    "errorMessage": "Check your connection and try again."
   },
   "gallery": {
     "title": "Components",
