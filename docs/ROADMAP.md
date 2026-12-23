@@ -51,7 +51,7 @@ Le decisioni importanti, con data e motivo, sono nel [Registro delle decisioni](
 | [0 · Setup GitHub](#0--setup-github) | ✅ fatta | 1/1 chiuse |
 | [1 · Supabase](#1--supabase) | ✅ fatta | 4/4 chiuse |
 | [2 · Design system](#2--design-system) | ✅ fatta | 2/2 chiuse |
-| [3 · Local demo app](#3--local-demo-app) | 🚧 in corso | 2/8 chiuse |
+| [3 · Local demo app](#3--local-demo-app) | 🚧 in corso | 3/8 chiuse |
 | [4 · MCP server](#4--mcp-server) | ⬜ da fare | 0/3 |
 | [5 · Store accounts](#5--store-accounts) | ⬜ da fare | 0/3 |
 | [6 · Beta](#6--beta) | ⬜ da fare | 0/5 |
@@ -138,7 +138,7 @@ Nota: i componenti vivono dentro l'app Expo, quindi il secondo sottostep richied
 - [ ] **Schermate di login** email/password e Google (issue #14).
   *Fatto quando:* registrazione, login e logout funzionano su iOS e Android, e la sessione resta dopo il riavvio dell'app.
   Il login con email e password è fatto (PR #47); il login Google aspetta i client OAuth (issue #38).
-- [ ] **EAN a mano e Open Food Facts** – bottone fotocamera visibile ma inattivo (issue #15).
+- [x] **EAN a mano e Open Food Facts** – bottone fotocamera visibile ma inattivo (issue #15, PR #54).
   *Fatto quando:* inserendo un EAN vero compaiono nome, marca e macro per 100 g, e il prodotto viene salvato come copia dell'utente; un EAN inesistente mostra un messaggio chiaro.
 - [ ] **Dispensa con quattro modalità di quantità** – confezioni/pezzi, grammi residui, porzioni intere, freschi con valori CREA (issue #16).
   *Fatto quando:* per ogni modalità si può aggiungere, modificare e consumare una scorta, e consumare porzioni "solo intere" non lascia frazioni.
@@ -216,6 +216,7 @@ Le decisioni più recenti in alto. Se una decisione cambia le specifiche, va agg
 
 | Data | Decisione | Perché |
 |---|---|---|
+| 23/12/2026 | Ricerca per EAN con l'API v2 di Open Food Facts chiamata direttamente dall'app; EAN normalizzato e controllato con la cifra di controllo; salvataggio solo con "Salva prodotto", senza mai sovrascrivere una riga esistente; i prodotti incompleti si completano a mano prima di salvare, senza zeri inventati; un prodotto salvato per sbaglio si può eliminare | La v2 dà i campi che servono, mentre lo schema della v3.6 può cambiare spesso; senza un server di mezzo c'è meno da mantenere; così le correzioni dell'utente restano e i valori non sono falsati |
 | 23/12/2026 | Il link di conferma email apre l'app su `macrofriendly://sign-in`, con il flusso PKCE | Nessun token nell'URL, nessuna nuova route né dipendenza |
 | 22/12/2026 | Schermate di login: email e password subito; il bottone Google resta nascosto finché non è impostato `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` (su iOS serve anche l'ID client iOS) | Il login Google richiede i client OAuth iOS e Android (#38) |
 | 22/12/2026 | Sessione salvata con AsyncStorage e schermate protette con `Stack.Protected`; variabili dell'app in `mobile/.env`; `mobile/app.config.ts` aggiunge il plugin Google Sign-In | È il metodo della guida Supabase; Expo legge `.env` solo dalla cartella dell'app e `app.json` non legge variabili |
