@@ -16,7 +16,9 @@
     "switchToSignUp": "Create a new account",
     "switchToSignIn": "I already have an account",
     "google": "Continue with Google",
-    "checkEmail": "Check your email to confirm your account, then sign in.",
+    "checkEmail": "Check your email and open the link on this device to confirm your account.",
+    "linkInvalid": "This link has expired or was already used. Try signing in, or sign up again to get a new link.",
+    "linkSignInFailed": "Your email is confirmed, but we couldn't sign you in. Sign in with your password.",
     "googleError": "Google sign-in failed. Try again.",
     "genericError": "Something went wrong. Try again."
   },

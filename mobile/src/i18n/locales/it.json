@@ -16,7 +16,9 @@
     "switchToSignUp": "Crea un nuovo account",
     "switchToSignIn": "Ho già un account",
     "google": "Continua con Google",
-    "checkEmail": "Controlla la tua email per confermare l'account, poi accedi.",
+    "checkEmail": "Controlla la tua email e apri il link su questo dispositivo per confermare l'account.",
+    "linkInvalid": "Questo link è scaduto o è già stato usato. Prova ad accedere, oppure registrati di nuovo per ricevere un nuovo link.",
+    "linkSignInFailed": "La tua email è confermata, ma l'accesso automatico non è riuscito. Accedi con la password.",
     "googleError": "Accesso con Google non riuscito. Riprova.",
     "genericError": "Qualcosa è andato storto. Riprova."
   },
