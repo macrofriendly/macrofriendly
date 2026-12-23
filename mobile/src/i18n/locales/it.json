@@ -4,7 +4,8 @@
     "empty": "La dispensa è vuota.",
     "showComponents": "Vedi componenti",
     "signOut": "Esci",
-    "addProduct": "Aggiungi prodotto"
+    "addProduct": "Aggiungi prodotto",
+    "signOutError": "Disconnessione non riuscita. Riprova."
   },
   "auth": {
     "signInTitle": "Accedi",
@@ -20,7 +21,19 @@
     "linkInvalid": "Questo link è scaduto o è già stato usato. Prova ad accedere, oppure registrati di nuovo per ricevere un nuovo link.",
     "linkSignInFailed": "La tua email è confermata, ma l'accesso automatico non è riuscito. Accedi con la password.",
     "googleError": "Accesso con Google non riuscito. Riprova.",
-    "genericError": "Qualcosa è andato storto. Riprova."
+    "genericError": "Qualcosa è andato storto. Riprova.",
+    "newPassword": "Password (almeno {{min}} caratteri)",
+    "emailRequired": "Scrivi la tua email.",
+    "passwordRequired": "Scrivi la password.",
+    "weakPassword": "Questa password è troppo corta o troppo facile da indovinare. Scegline una più lunga.",
+    "invalidCredentials": "Email o password errati.",
+    "emailNotConfirmed": "Prima conferma la tua email. Apri il link che ti abbiamo inviato, oppure registrati di nuovo per riceverne uno nuovo.",
+    "accountExists": "Esiste già un account con questa email. Accedi.",
+    "invalidInput": "Controlla l'indirizzo email e la password, poi riprova.",
+    "emailNotAccepted": "Questo indirizzo email non può essere usato. Provane un altro.",
+    "tooManyEmails": "Troppe email inviate. Aspetta un po' e riprova.",
+    "tooManyRequests": "Troppi tentativi. Aspetta qualche minuto e riprova.",
+    "connectionError": "Controlla la connessione e riprova."
   },
   "addProduct": {
     "back": "Indietro",

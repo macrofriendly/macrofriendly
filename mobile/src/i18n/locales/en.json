@@ -4,7 +4,8 @@
     "empty": "Your pantry is empty.",
     "showComponents": "View components",
     "signOut": "Sign out",
-    "addProduct": "Add product"
+    "addProduct": "Add product",
+    "signOutError": "Couldn't sign you out. Try again."
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -20,7 +21,19 @@
     "linkInvalid": "This link has expired or was already used. Try signing in, or sign up again to get a new link.",
     "linkSignInFailed": "Your email is confirmed, but we couldn't sign you in. Sign in with your password.",
     "googleError": "Google sign-in failed. Try again.",
-    "genericError": "Something went wrong. Try again."
+    "genericError": "Something went wrong. Try again.",
+    "newPassword": "Password (at least {{min}} characters)",
+    "emailRequired": "Enter your email.",
+    "passwordRequired": "Enter your password.",
+    "weakPassword": "This password is too short or too easy to guess. Choose a longer one.",
+    "invalidCredentials": "Wrong email or password.",
+    "emailNotConfirmed": "Confirm your email first. Open the link we sent you, or sign up again to get a new one.",
+    "accountExists": "An account with this email already exists. Sign in instead.",
+    "invalidInput": "Check your email address and password, then try again.",
+    "emailNotAccepted": "This email address can't be used. Try another one.",
+    "tooManyEmails": "Too many emails sent. Wait a while, then try again.",
+    "tooManyRequests": "Too many attempts. Wait a few minutes, then try again.",
+    "connectionError": "Check your connection and try again."
   },
   "addProduct": {
     "back": "Back",
