@@ -144,7 +144,7 @@ Nota: i componenti vivono dentro l'app Expo, quindi il secondo sottostep richied
   *Fatto quando:* per ogni modalità si può aggiungere, modificare e consumare una scorta, e consumare porzioni "solo intere" non lascia frazioni.
 - [ ] **Correzione manuale dei valori** (issue #17).
   *Fatto quando:* i valori corretti vengono salvati, il prodotto risulta "verificato" e le correzioni non toccano i dati di altri utenti.
-- [x] **Eliminazione account dall'app** – bottone nelle impostazioni con conferma, che chiama `delete-account` (issue #18).
+- [x] **Eliminazione account dall'app** – bottone nelle impostazioni con conferma, che chiama `delete-account` (issue #18, PR #56).
   *Fatto quando:* dopo la conferma l'utente viene disconnesso, e in Supabase non restano né l'utente né i suoi dati.
 
 ## 4 · MCP server
