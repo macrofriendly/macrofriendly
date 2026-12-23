@@ -138,7 +138,7 @@ Nota: i componenti vivono dentro l'app Expo, quindi il secondo sottostep richied
 - [ ] **Schermate di login** email/password e Google (issue #14).
   *Fatto quando:* registrazione, login e logout funzionano su iOS e Android, e la sessione resta dopo il riavvio dell'app.
   Il login con email e password è fatto (PR #47); il login Google aspetta i client OAuth (issue #38).
-- [x] **EAN a mano e Open Food Facts** – bottone fotocamera visibile ma inattivo (issue #15, PR #?).
+- [x] **EAN a mano e Open Food Facts** – bottone fotocamera visibile ma inattivo (issue #15, PR #54).
   *Fatto quando:* inserendo un EAN vero compaiono nome, marca e macro per 100 g, e il prodotto viene salvato come copia dell'utente; un EAN inesistente mostra un messaggio chiaro.
 - [ ] **Dispensa con quattro modalità di quantità** – confezioni/pezzi, grammi residui, porzioni intere, freschi con valori CREA (issue #16).
   *Fatto quando:* per ogni modalità si può aggiungere, modificare e consumare una scorta, e consumare porzioni "solo intere" non lascia frazioni.
