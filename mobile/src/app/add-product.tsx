@@ -3,7 +3,17 @@ import { Link, router } from "expo-router";
 import CircleAlert from "lucide-react-native/icons/circle-alert";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, useColorScheme, View } from "react-native";
+import {
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useColorScheme,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
@@ -124,121 +134,124 @@ export default function AddProductScreen() {
 
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: theme.background }]}>
-      <ScrollView
-        contentContainerStyle={styles.content}
-        keyboardShouldPersistTaps="handled"
-        automaticallyAdjustKeyboardInsets
-      >
-        <Button
-          label={t("addProduct.back")}
-          variant="secondary"
-          onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))}
-        />
-        <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>
-          {t("addProduct.title")}
-        </Text>
-        <TextField
-          label={t("addProduct.eanLabel")}
-          value={code}
-          onChangeText={(text) => {
-            setCode(text);
-            reset();
-          }}
-          keyboardType="number-pad"
-          editable={!busy}
-          error={codeError}
-        />
-        <Button label={t("addProduct.search")} disabled={busy} onPress={search} />
-        <Button label={t("addProduct.camera")} variant="secondary" disabled onPress={() => {}} />
-
-        {status ? (
-          <Text accessibilityLiveRegion="polite" style={[styles.body, { color: theme.text }]}>
-            {status}
+      {/* Edge-to-edge Android does not resize for the keyboard; iOS uses the ScrollView insets below. */}
+      <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === "android" ? "padding" : undefined}>
+        <ScrollView
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+          automaticallyAdjustKeyboardInsets
+        >
+          <Button
+            label={t("addProduct.back")}
+            variant="secondary"
+            onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))}
+          />
+          <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>
+            {t("addProduct.title")}
           </Text>
-        ) : null}
+          <TextField
+            label={t("addProduct.eanLabel")}
+            value={code}
+            onChangeText={(text) => {
+              setCode(text);
+              reset();
+            }}
+            keyboardType="number-pad"
+            editable={!busy}
+            error={codeError}
+          />
+          <Button label={t("addProduct.search")} disabled={busy} onPress={search} />
+          <Button label={t("addProduct.camera")} variant="secondary" disabled onPress={() => {}} />
 
-        {product ? (
-          <Card>
-            {product.name !== null ? <Text style={[styles.name, { color: theme.text }]}>{product.name}</Text> : null}
-            {product.brand !== null ? <Text style={[styles.caption, { color: theme.textMuted }]}>{product.brand}</Text> : null}
-            {missing.length > 0 ? (
-              <Text style={[styles.chip, { color: theme.text, backgroundColor: theme.surfaceAlt }]}>
-                {t("addProduct.incomplete")}
+          {status ? (
+            <Text accessibilityLiveRegion="polite" style={[styles.body, { color: theme.text }]}>
+              {status}
+            </Text>
+          ) : null}
+
+          {product ? (
+            <Card>
+              {product.name !== null ? <Text style={[styles.name, { color: theme.text }]}>{product.name}</Text> : null}
+              {product.brand !== null ? <Text style={[styles.caption, { color: theme.textMuted }]}>{product.brand}</Text> : null}
+              {missing.length > 0 ? (
+                <Text style={[styles.chip, { color: theme.text, backgroundColor: theme.surfaceAlt }]}>
+                  {t("addProduct.incomplete")}
+                </Text>
+              ) : null}
+              <Text style={[styles.caption, { color: theme.textMuted }]}>
+                {t("addProduct.per100", { unit: product.base_unit })}
               </Text>
-            ) : null}
-            <Text style={[styles.caption, { color: theme.textMuted }]}>
-              {t("addProduct.per100", { unit: product.base_unit })}
-            </Text>
-            {nutrientRows.map(({ field, label, unit, macro }) => {
-              const value = product[field];
-              if (value === null) return null;
-              return (
-                <View key={field} accessible style={styles.row}>
-                  <View style={[styles.dot, macro && { backgroundColor: macros[macro].bar }]} />
-                  <Text style={[styles.rowLabel, { color: theme.text }]}>{t(label)}</Text>
-                  <Text style={[styles.value, { color: theme.text }]}>
-                    {format(value)} {unit}
-                  </Text>
-                </View>
-              );
-            })}
-          </Card>
-        ) : null}
+              {nutrientRows.map(({ field, label, unit, macro }) => {
+                const value = product[field];
+                if (value === null) return null;
+                return (
+                  <View key={field} accessible style={styles.row}>
+                    <View style={[styles.dot, macro && { backgroundColor: macros[macro].bar }]} />
+                    <Text style={[styles.rowLabel, { color: theme.text }]}>{t(label)}</Text>
+                    <Text style={[styles.value, { color: theme.text }]}>
+                      {format(value)} {unit}
+                    </Text>
+                  </View>
+                );
+              })}
+            </Card>
+          ) : null}
 
-        {product && !saved && missing.length > 0 ? (
-          <>
-            <Text accessibilityLiveRegion="polite" style={[styles.body, { color: theme.text }]}>
-              {t("addProduct.fillMissing")}
-            </Text>
-            {missing.map((field) => {
-              const value = typed[field] ?? "";
-              const invalid = field !== "name" && value.trim() !== "" && parseAmount(value) === null;
-              return (
-                <TextField
-                  key={field}
-                  label={t(fieldLabels[field])}
-                  value={value}
-                  onChangeText={(text) => setTyped((current) => ({ ...current, [field]: text }))}
-                  keyboardType={field === "name" ? "default" : "decimal-pad"}
-                  editable={!busy}
-                  error={invalid ? t("addProduct.invalidNumber") : undefined}
-                />
-              );
-            })}
-          </>
-        ) : null}
+          {product && !saved && missing.length > 0 ? (
+            <>
+              <Text accessibilityLiveRegion="polite" style={[styles.body, { color: theme.text }]}>
+                {t("addProduct.fillMissing")}
+              </Text>
+              {missing.map((field) => {
+                const value = typed[field] ?? "";
+                const invalid = field !== "name" && value.trim() !== "" && parseAmount(value) === null;
+                return (
+                  <TextField
+                    key={field}
+                    label={t(fieldLabels[field])}
+                    value={value}
+                    onChangeText={(text) => setTyped((current) => ({ ...current, [field]: text }))}
+                    keyboardType={field === "name" ? "default" : "decimal-pad"}
+                    editable={!busy}
+                    error={invalid ? t("addProduct.invalidNumber") : undefined}
+                  />
+                );
+              })}
+            </>
+          ) : null}
 
-        {product && !saved ? (
-          <Button label={t("addProduct.save")} disabled={busy || !complete} onPress={save} />
-        ) : null}
+          {product && !saved ? (
+            <Button label={t("addProduct.save")} disabled={busy || !complete} onPress={save} />
+          ) : null}
 
-        {saved ? (
-          <>
-            <Text accessibilityLiveRegion="polite" style={[styles.body, { color: theme.text }]}>
-              {t("addProduct.saved")}
-            </Text>
-            <Button
-              label={t("addProduct.deleteProduct")}
-              variant="secondary"
-              disabled={busy}
-              onPress={() => confirmDelete(saved.id)}
-            />
-          </>
-        ) : null}
+          {saved ? (
+            <>
+              <Text accessibilityLiveRegion="polite" style={[styles.body, { color: theme.text }]}>
+                {t("addProduct.saved")}
+              </Text>
+              <Button
+                label={t("addProduct.deleteProduct")}
+                variant="secondary"
+                disabled={busy}
+                onPress={() => confirmDelete(saved.id)}
+              />
+            </>
+          ) : null}
 
-        {actionError ? (
-          <View accessibilityLiveRegion="polite" style={styles.row}>
-            <CircleAlert size={16} strokeWidth={2} color={theme.error} accessibilityElementsHidden importantForAccessibility="no" />
-            <Text style={[styles.rowLabel, { color: theme.error }]}>{actionError}</Text>
-          </View>
-        ) : null}
+          {actionError ? (
+            <View accessibilityLiveRegion="polite" style={styles.row}>
+              <CircleAlert size={16} strokeWidth={2} color={theme.error} accessibilityElementsHidden importantForAccessibility="no" />
+              <Text style={[styles.rowLabel, { color: theme.error }]}>{actionError}</Text>
+            </View>
+          ) : null}
 
-        <Link href="https://world.openfoodfacts.org/terms-of-use" asChild>
-          <Pressable accessibilityRole="link" style={styles.link}>
-            <Text style={[styles.linkText, { color: theme.primary }]}>{t("addProduct.attribution")}</Text>
-          </Pressable>
-        </Link>
-      </ScrollView>
+          <Link href="https://world.openfoodfacts.org/terms-of-use" asChild>
+            <Pressable accessibilityRole="link" style={styles.link}>
+              <Text style={[styles.linkText, { color: theme.primary }]}>{t("addProduct.attribution")}</Text>
+            </Pressable>
+          </Link>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
