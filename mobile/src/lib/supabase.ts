@@ -9,7 +9,7 @@ if (!url) throw new Error("Missing EXPO_PUBLIC_SUPABASE_URL (see mobile/.env.exa
 if (!key) throw new Error("Missing EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY (see mobile/.env.example)");
 
 export const supabase = createClient(url, key, {
-  auth: { storage: AsyncStorage, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false },
+  auth: { storage: AsyncStorage, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false, flowType: "pkce" },
 });
 
 // Refresh tokens only while the app is in the foreground.
